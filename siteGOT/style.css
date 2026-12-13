@@ -1,0 +1,175 @@
+/* ===== Game of Thrones – charte graphique =====
+   Acier du Mur, glace du Nord, or des Lannister, rouge sang */
+:root {
+  --nuit: #0e1319;
+  --acier: #1a232d;
+  --acier-2: #243140;
+  --glace: #e3edf5;
+  --texte: #c9d4de;
+  --or: #c9a25a;
+  --sang: #8c2a2a;
+  --sang-clair: #ae3a3a;
+  --titres: "Cinzel", Georgia, "Times New Roman", serif;
+  --corps: "Lato", "Segoe UI", Arial, sans-serif;
+  --rayon: 8px;
+  --ombre: 0 18px 40px rgba(0, 0, 0, .5);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+
+body {
+  margin: 0; background: var(--nuit); color: var(--texte);
+  font-family: var(--corps); font-size: 1.05rem; line-height: 1.75;
+}
+
+/* ----- Éléments de base (aussi utilisés par les sous-pages) ----- */
+h1, h2, h3 { font-family: var(--titres); color: var(--glace); line-height: 1.15; }
+h1 { font-size: clamp(2rem, 5vw, 3.2rem); text-align: center; margin: 1.5rem 1rem; }
+h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); margin: 0 0 1.2rem; }
+h2::after { content: ""; display: block; width: 64px; height: 3px; background: var(--or); margin-top: .7rem; }
+h3 { font-size: 1.1rem; margin: 0 0 .8rem; }
+p { margin: 0 0 1rem; max-width: 68ch; }
+a { color: var(--or); }
+img { max-width: 100%; height: auto; }
+table { border-collapse: collapse; margin: 1rem auto; }
+td, th { padding: .6rem 1rem; border: 1px solid var(--acier-2); }
+
+:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+
+/* ----- Barre de navigation ----- */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 2rem;
+  padding: .8rem 5vw; background: rgba(14, 19, 25, .96);
+  border-bottom: 1px solid var(--acier-2);
+}
+.brand { font-family: var(--titres); font-weight: 900; font-size: 1.25rem; color: var(--or); text-decoration: none; margin: 0; }
+.topbar nav { display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; margin-left: auto; }
+.topbar nav a {
+  color: var(--texte); text-decoration: none; padding: .3rem 0;
+  border-bottom: 2px solid transparent; transition: color .2s, border-color .2s;
+}
+.topbar nav a:hover { color: var(--glace); border-color: var(--or); }
+
+/* ----- Boutons ----- */
+.btn {
+  display: inline-block; padding: .85rem 1.7rem; border-radius: 4px;
+  font-weight: 700; text-decoration: none; border: 2px solid transparent;
+  transition: transform .2s, background .2s, color .2s, box-shadow .2s;
+}
+.btn-petit { padding: .5rem 1.2rem; font-size: .95rem; }
+.btn-primaire { background: var(--sang); border-color: var(--sang); color: #fff; }
+.btn-primaire:hover { background: var(--sang-clair); border-color: var(--sang-clair); transform: translateY(-3px); box-shadow: 0 10px 22px rgba(140, 42, 42, .5); }
+.btn-secondaire { color: var(--or); border-color: var(--or); }
+.btn-secondaire:hover { background: var(--or); color: var(--nuit); transform: translateY(-3px); }
+.btn-clair { background: var(--glace); color: var(--nuit); }
+.btn-clair:hover { background: #fff; transform: translateY(-3px); box-shadow: 0 10px 22px rgba(0, 0, 0, .4); }
+.boutons { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+
+/* ----- Hero ----- */
+.hero {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(140, 42, 42, .45), transparent 55%),
+    linear-gradient(180deg, var(--acier) 0%, var(--nuit) 100%);
+  border-bottom: 3px solid var(--or);
+}
+.hero-inner {
+  max-width: 1200px; margin: 0 auto; padding: 5rem 5vw;
+  display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; gap: 4rem;
+}
+.badge {
+  display: inline-block; padding: .3rem .9rem; margin-bottom: 1.2rem;
+  border: 1px solid var(--or); border-radius: 50px; color: var(--or);
+  font-size: .85rem; letter-spacing: .08em;
+}
+.hero h1 { text-align: left; margin: 0 0 .5rem; font-size: clamp(2.6rem, 7vw, 5rem); font-weight: 900; }
+.sous-titre { color: var(--or); font-family: var(--titres); letter-spacing: .05em; font-size: 1.1rem; }
+.accroche { font-size: 1.3rem; color: var(--glace); line-height: 1.6; }
+.hero-affiche {
+  justify-self: center; width: 100%; max-width: 380px;
+  border: 2px solid var(--or); border-radius: 4px; box-shadow: var(--ombre);
+  transform: rotate(2deg);
+}
+
+/* ----- Bandeau chiffres ----- */
+.faits { background: var(--acier-2); }
+.faits-grille {
+  max-width: 1200px; margin: 0 auto; padding: 2rem 5vw;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; text-align: center;
+}
+.faits strong { display: block; font-family: var(--titres); font-size: 2.2rem; color: var(--or); line-height: 1.1; }
+.faits span { font-size: .95rem; }
+
+/* ----- Sections ----- */
+.section { padding: 5rem 5vw; max-width: 1200px; margin: 0 auto; }
+.section-alt { max-width: none; background: var(--acier); border-top: 1px solid var(--acier-2); }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+.intro { margin-bottom: 2.5rem; }
+
+.deux-colonnes { display: grid; grid-template-columns: 1.6fr 1fr; gap: 3.5rem; align-items: start; }
+.deux-colonnes p { text-align: justify; hyphens: auto; }
+
+.fiche { background: var(--acier); border: 1px solid var(--acier-2); border-top: 3px solid var(--or); border-radius: var(--rayon); padding: 1.6rem 1.8rem; }
+.fiche dl { margin: 0; }
+.fiche dt { color: var(--or); font-weight: 700; font-size: .9rem; margin-top: .9rem; }
+.fiche dd { margin: 0; color: var(--glace); }
+
+/* ----- Bandeau synopsis ----- */
+.bandeau {
+  background: linear-gradient(120deg, #5e1b1b 0%, var(--sang) 50%, #3a1010 100%);
+  text-align: center; padding: 4.5rem 5vw;
+}
+.bandeau-inner { max-width: 760px; margin: 0 auto; }
+.bandeau h2 { color: #fff; }
+.bandeau h2::after { margin-left: auto; margin-right: auto; background: var(--glace); }
+.bandeau p { margin-left: auto; margin-right: auto; color: #f1dede; }
+
+/* ----- Bande-annonce ----- */
+.trailer-grille { display: grid; grid-template-columns: 1fr 1.8fr; gap: 3.5rem; align-items: center; }
+.video { position: relative; aspect-ratio: 16 / 9; border: 2px solid var(--acier-2); border-radius: var(--rayon); overflow: hidden; box-shadow: var(--ombre); }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* ----- Galerie ----- */
+.galerie { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.8rem; }
+.carte {
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--nuit); border: 1px solid var(--acier-2); border-radius: var(--rayon);
+  color: var(--texte); text-decoration: none;
+  transition: transform .25s, border-color .25s, box-shadow .25s;
+}
+.carte img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; transition: transform .4s; }
+.carte:hover { transform: translateY(-8px); border-color: var(--or); box-shadow: var(--ombre); }
+.carte:hover img { transform: scale(1.04); }
+.carte-corps { display: flex; flex-direction: column; padding: 1.1rem 1.3rem 1.4rem; border-top: 3px solid var(--sang); }
+.carte strong { font-family: var(--titres); color: var(--glace); font-size: 1.15rem; }
+.carte small { color: var(--or); font-size: .95rem; margin-bottom: .6rem; }
+.carte .lien { font-style: normal; font-weight: 700; font-size: .9rem; color: var(--glace); }
+.carte:hover .lien { color: var(--or); }
+
+/* ----- Pied de page ----- */
+.footer { background: #090d12; border-top: 3px solid var(--or); padding: 3.5rem 5vw 1.5rem; font-size: .95rem; }
+.footer-grille { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 3rem; }
+.footer h3 { color: var(--or); }
+.footer ul { list-style: none; margin: 0; padding: 0; }
+.footer li { margin-bottom: .4rem; }
+.footer a { text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+.copy { max-width: none; text-align: center; margin: 2.5rem 0 0; padding-top: 1.2rem; border-top: 1px solid var(--acier-2); color: #8796a5; }
+
+/* ----- Responsive ----- */
+@media (max-width: 900px) {
+  .hero-inner, .deux-colonnes, .trailer-grille { grid-template-columns: 1fr; gap: 2.5rem; }
+  .hero-inner { padding: 3rem 6vw; }
+  .hero-affiche { max-width: 280px; transform: none; }
+  .faits-grille { grid-template-columns: repeat(2, 1fr); }
+  .footer-grille { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .topbar nav { margin-left: 0; width: 100%; order: 3; }
+  .section { padding: 3.5rem 6vw; }
+  .footer-grille { grid-template-columns: 1fr; gap: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
